@@ -28,7 +28,7 @@ fn known_folder(id: &windows::core::GUID) -> Result<PathBuf> {
     Ok(PathBuf::from(s))
 }
 
-fn ps_quote(s: &str) -> String { s.replace(''', "''") }
+fn ps_quote(s: &str) -> String { s.replace('\'', "''") }
 
 fn create_shortcut(link: &Path, target: &Path, working_dir: &Path) -> Result<()> {
     let script = format!(
@@ -112,7 +112,7 @@ fn main() {
             }
         };
     if let Err(e) = result {
-        let message = format!("{}\n\n{}", APP_NAME, e).replace(''', "''");
+        let message = format!("{}\n\n{}", APP_NAME, e).replace('\'', "''");
         let script = format!("Add-Type -AssemblyName PresentationFramework;[System.Windows.MessageBox]::Show('{}','Thermalright Mini Display') | Out-Null", message);
         let _ = Command::new("powershell.exe").args(["-NoProfile","-Command",&script]).status();
         std::process::exit(1);
