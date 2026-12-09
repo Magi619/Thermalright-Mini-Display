@@ -1,15 +1,17 @@
 [package]
 name = "thermalright-mini-display-installer"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
-description = "Windows installer and uninstaller for Thermalright Mini Display"
+description = "Standalone per-user Windows installer for Thermalright Mini Display"
 license = "MIT"
+build = "build.rs"
+
+[[bin]]
+name = "ThermalrightMiniDisplaySetup"
+path = "src/main.rs"
 
 [dependencies]
-anyhow = "1.0"
-windows = { version = "0.58", features = [
-  "Win32_Foundation",
-  "Win32_System_Registry",
-  "Win32_UI_Shell",
-  "Win32_UI_WindowsAndMessaging"
-] }
+anyhow = "1"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
