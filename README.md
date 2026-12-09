@@ -109,3 +109,8 @@ The application relies on Windows system APIs and SDK components. Review [THIRD_
 ## Disclaimer
 
 This is an independent community project and is not an official Thermalright application. Thermalright is mentioned only to identify the compatible hardware. Use at your own risk and do not use this software with an unsupported device or protocol profile.
+
+
+## Windows installer
+
+A standalone Rust-based Windows x64 setup project is available under [installer](installer/README.md). It embeds the native C++ display executable, installs per-user without administrator elevation, creates shortcuts, and registers an uninstaller. The native display engine remains unchanged.

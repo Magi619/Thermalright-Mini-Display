@@ -69,3 +69,7 @@ Testing/
 
 /installer/target/
 /dist/
+
+/installer/target/
+/installer/assets/ThermalrightMiniDisplay.exe
+/dist/
