@@ -1,0 +1,38 @@
+name: Build Windows installer
+
+on:
+  push:
+    tags: ["installer-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Build native display app
+        shell: cmd
+        run: BUILD_CPP_APP.bat
+      - name: Build Rust installer
+        shell: pwsh
+        run: |
+          cargo build --manifest-path installer/Cargo.toml --release --target x86_64-pc-windows-msvc
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item publish/ThermalrightMiniDisplay.exe dist/
+          Copy-Item installer/target/x86_64-pc-windows-msvc/release/thermalright-mini-display-installer.exe dist/ThermalrightMiniDisplay-Setup.exe
+          Compress-Archive -Path dist/* -DestinationPath ThermalrightMiniDisplay-Windows-x64.zip -Force
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: installer-v1.0.0
+          name: Thermalright Mini Display Installer v1.0.0
+          files: |
+            dist/ThermalrightMiniDisplay-Setup.exe
+            dist/ThermalrightMiniDisplay.exe
+            ThermalrightMiniDisplay-Windows-x64.zip
