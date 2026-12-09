@@ -157,7 +157,7 @@ fn register_uninstaller(install_dir: &Path, app_path: &Path, uninstaller: &Path)
 
 fn install() -> Result<()> {
     let confirmation = show_message(
-        "Install Thermalright Mini Display for the current Windows user?\\n\\nNo administrator permission is required.",
+        "Install Thermalright Mini Display for the current Windows user?\n\nNo administrator permission is required.",
         APP_NAME,
         "YesNo",
         "Question",
@@ -188,7 +188,7 @@ fn install() -> Result<()> {
     register_uninstaller(&install_dir, &app_path, &uninstaller_path)?;
 
     show_message(
-        "Installation completed successfully. Thermalright Mini Display will now start.\\n\\nYour display settings are kept separately in your Windows user profile.",
+        "Installation completed successfully. Thermalright Mini Display will now start.\n\nYour display settings are kept separately in your Windows user profile.",
         APP_NAME,
         "OK",
         "Information",
@@ -220,7 +220,7 @@ fn uninstall() -> Result<()> {
     }
 
     let confirmation = show_message(
-        "Uninstall Thermalright Mini Display?\\n\\nYour saved settings will be kept.",
+        "Uninstall Thermalright Mini Display?\n\nYour saved settings will be kept.",
         APP_NAME,
         "YesNo",
         "Question",
@@ -265,7 +265,7 @@ fn main() {
 
     if let Err(error) = result {
         let _ = show_message(
-            &format!("The operation could not be completed.\\n\\n{error:#}"),
+            &format!("The operation could not be completed.\n\n{error:#}"),
             APP_NAME,
             "OK",
             "Error",
