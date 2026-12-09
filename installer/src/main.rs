@@ -100,9 +100,19 @@ fn run_powershell(script: &str) -> Result<String> {
 }
 
 fn show_message(text: &str, title: &str, buttons: &str, icon: &str) -> Result<String> {
+    let button_enum = match buttons {
+        "YesNo" => "YesNo",
+        _ => "OK",
+    };
+    let icon_enum = match icon {
+        "Question" => "Question",
+        "Information" => "Information",
+        "Error" => "Error",
+        _ => "None",
+    };
     let script = format!(
-        "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('{}','{}','{}','{}')",
-        ps_quote(text), ps_quote(title), buttons, icon
+        "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('{}','{}',[System.Windows.Forms.MessageBoxButtons]::{},[System.Windows.Forms.MessageBoxIcon]::{})",
+        ps_quote(text), ps_quote(title), button_enum, icon_enum
     );
     run_powershell(&script)
 }
