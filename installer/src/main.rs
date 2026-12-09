@@ -9,7 +9,7 @@ use std::{
     ptr,
     slice,
 };
-use winreg::{enums::{HKEY_CURRENT_USER, KEY_SET_VALUE}, RegKey};
+use winreg::{enums::{HKEY_CURRENT_USER, KEY_WRITE}, RegKey};
 
 const APP_NAME: &str = "Thermalright Mini Display";
 const APP_EXE: &str = "ThermalrightMiniDisplay.exe";
@@ -203,7 +203,7 @@ fn install() -> Result<()> {
 fn remove_uninstall_registration() {
     let hkcu = RegKey::predef(HKEY_CURRENT_USER);
     let _ = hkcu.delete_subkey_all(UNINSTALL_KEY);
-    if let Ok(run_key) = hkcu.open_subkey_with_flags(RUN_KEY, KEY_SET_VALUE) {
+    if let Ok(run_key) = hkcu.open_subkey_with_flags(RUN_KEY, KEY_WRITE) {
         let _ = run_key.delete_value(RUN_VALUE);
     }
 }
